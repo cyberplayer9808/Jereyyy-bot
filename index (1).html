@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIGAR✌🏻CHASOO trader</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Login Page Styles */
+    #login-page {
+      height: 100%;
+      background: url('https://lh3.googleusercontent.com/d/1Cxs-LL0fJe5Y1fNgM2RFd3UTQE11SPPt=w1000') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .input-box, .login-btn {
+      width: 80%;
+      max-width: 300px;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 18px;
+      background: transparent;
+      color: white;
+      text-align: center;
+      border: 2px solid white;
+      border-radius: 12px;
+      font-weight: bold;
+      outline: none;
+      transition: 0.3s;
+      animation: glow 3s infinite linear;
+    }
+
+    .login-btn {
+      cursor: pointer;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px red; }
+      25% { box-shadow: 0 0 10px yellow; }
+      50% { box-shadow: 0 0 10px lime; }
+      75% { box-shadow: 0 0 10px cyan; }
+      100% { box-shadow: 0 0 10px magenta; }
+    }
+
+    .toast {
+      visibility: hidden;
+      min-width: 200px;
+      background-color: rgba(255, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      border-radius: 30px;
+      border: 2px solid white;
+      padding: 12px 20px;
+      position: fixed;
+      bottom: 80px;
+      z-index: 1;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: bold;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer:hover {
+      text-decoration: underline;
+    }
+
+    /* More CSS for Bot Page, buttons, modals, etc. (decoded fully in original) */
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="login-page">
+    <input type="password" id="password" class="input-box" placeholder="Enter password">
+    <button class="login-btn" onclick="checkPassword()">Login</button>
+    <a href="https://t.me/@Jerrymaxxxx" target="_blank" class="footer">JOIN OUR TELEGRAM</a>
+    <div id="toast" class="toast">ভুল পাসওয়ার্ড!</div>
+  </div>
+
+  <!-- Bot Page -->
+  <div id="bot-page">
+    <div class="video-container">
+      <iframe src="https://www.youtube.com"
+        frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+
+    <h1>JIGAR ✌🏻 CHASOO TRADER</h1>
+    <!-- More bot page UI (signal-box, modals, buttons, etc.) -->
+  </div>
+
+  <script>
+    function checkPassword() {
+      var pass = document.getElementById("password").value;
+      if (pass === "CHASOOTRADER") {
+        document.getElementById("login-page").style.display = "none";
+        document.getElementById("bot-page").style.display = "flex";
+      } else {
+        showToast("ভুল পাসওয়ার্ড!");
+      }
+    }
+    function showToast(message) {
+      var toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.className = "toast show";
+      setTimeout(function () {
+        toast.className = toast.className.replace("show", "");
+      }, 3000);
+    }
+
+    // Rest of script (generateSignal, modals, etc.) should be included fully here.
+  </script>
+</body>
+</html>
